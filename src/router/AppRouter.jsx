@@ -2,10 +2,10 @@ import { Route, Routes } from 'react-router';
 import AdminRoute from './AdminRoute.jsx';
 import ProfileRoute from './ProfileRoute.jsx';
 import ProtectedRoute from './ProtectedRoute.jsx';
+import LoginPage from '../pages/LoginPage.jsx';
+import RegisterPage from '../pages/RegisterPage.jsx';
 
-// Páginas — se implementarán en las Etapas 6 a 10.
-const LoginPage = () => <div className="p-8 text-center">Login — Etapa 6</div>;
-const RegisterPage = () => <div className="p-8 text-center">Register — Etapa 6</div>;
+// Páginas — se implementarán en las Etapas 7 a 10.
 const ProfileSelectorPage = () => <div className="p-8 text-center">Selector de perfiles — Etapa 7</div>;
 const ProfilesPage = () => <div className="p-8 text-center">Gestión de perfiles — Etapa 7</div>;
 const CatalogPage = () => <div className="p-8 text-center">Catálogo — Etapa 8</div>;

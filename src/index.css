@@ -2,6 +2,6 @@
 
 /*
   Configuración del tema oscuro mediante clase: se activa cuando el elemento
-  raíz tiene la clase "dark" (gestionado por ThemeContext en el frontend).
+  raíz tiene la clase "dark" (gestionado en la Etapa 11).
 */
 @custom-variant dark (&:where(.dark, .dark *));
