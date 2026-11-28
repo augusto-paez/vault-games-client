@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+/*
+  Configuración del tema oscuro mediante clase: se activa cuando el elemento
+  raíz tiene la clase "dark" (gestionado por ThemeContext en el frontend).
+*/
+@custom-variant dark (&:where(.dark, .dark *));
