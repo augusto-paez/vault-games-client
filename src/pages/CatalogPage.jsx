@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { useProfile } from '../context/ProfileContext.jsx';
 import useGames from '../hooks/useGames.js';
 import GameCard from '../components/game/GameCard.jsx';
@@ -33,11 +34,16 @@ const CatalogPage = () => {
               </p>
             )}
           </div>
-          {!loading && total > 0 && (
-            <p className="text-sm text-gray-500">
-              {total} {total === 1 ? 'juego' : 'juegos'}
-            </p>
-          )}
+          <div className="flex items-center gap-4">
+            <Link to="/watchlist" className="text-sm text-blue-600 hover:underline">
+              Mi lista
+            </Link>
+            {!loading && total > 0 && (
+              <p className="text-sm text-gray-500">
+                {total} {total === 1 ? 'juego' : 'juegos'}
+              </p>
+            )}
+          </div>
         </div>
 
         {/* Filtros */}

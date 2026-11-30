@@ -7,10 +7,10 @@ import RegisterPage from '../pages/RegisterPage.jsx';
 import ProfileSelectorPage from '../pages/ProfileSelectorPage.jsx';
 import ProfilesPage from '../pages/ProfilesPage.jsx';
 import CatalogPage from '../pages/CatalogPage.jsx';
+import GameDetailPage from '../pages/GameDetailPage.jsx';
+import WatchlistPage from '../pages/WatchlistPage.jsx';
 
-// Páginas — se implementarán en las Etapas 9 y 10.
-const GameDetailPage = () => <div className="p-8 text-center">Detalle de juego — Etapa 9</div>;
-const WatchlistPage = () => <div className="p-8 text-center">Watchlist — Etapa 9</div>;
+// Página — se implementará en la Etapa 10.
 const AdminPage = () => <div className="p-8 text-center">Panel Admin — Etapa 10</div>;
 const NotFoundPage = () => <div className="p-8 text-center">404 — Página no encontrada</div>;
 
