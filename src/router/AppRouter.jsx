@@ -6,9 +6,9 @@ import LoginPage from '../pages/LoginPage.jsx';
 import RegisterPage from '../pages/RegisterPage.jsx';
 import ProfileSelectorPage from '../pages/ProfileSelectorPage.jsx';
 import ProfilesPage from '../pages/ProfilesPage.jsx';
+import CatalogPage from '../pages/CatalogPage.jsx';
 
-// Páginas — se implementarán en las Etapas 8 a 10.
-const CatalogPage = () => <div className="p-8 text-center">Catálogo — Etapa 8</div>;
+// Páginas — se implementarán en las Etapas 9 y 10.
 const GameDetailPage = () => <div className="p-8 text-center">Detalle de juego — Etapa 9</div>;
 const WatchlistPage = () => <div className="p-8 text-center">Watchlist — Etapa 9</div>;
 const AdminPage = () => <div className="p-8 text-center">Panel Admin — Etapa 10</div>;
