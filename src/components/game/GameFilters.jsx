@@ -1,9 +1,9 @@
-const GENRES = [
+export const GENRES = [
   'RPG', 'Acción', 'Aventura', 'Estrategia', 'Simulación',
   'Deportes', 'Terror', 'Plataformas', 'Puzzle', 'Shooter',
 ];
 
-const PLATFORMS = [
+export const PLATFORMS = [
   'PC', 'PS4', 'PS5', 'Xbox One', 'Xbox Series', 'Nintendo Switch', 'Mobile',
 ];
 

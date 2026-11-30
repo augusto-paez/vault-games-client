@@ -9,9 +9,8 @@ import ProfilesPage from '../pages/ProfilesPage.jsx';
 import CatalogPage from '../pages/CatalogPage.jsx';
 import GameDetailPage from '../pages/GameDetailPage.jsx';
 import WatchlistPage from '../pages/WatchlistPage.jsx';
+import AdminPage from '../pages/AdminPage.jsx';
 
-// Página — se implementará en la Etapa 10.
-const AdminPage = () => <div className="p-8 text-center">Panel Admin — Etapa 10</div>;
 const NotFoundPage = () => <div className="p-8 text-center">404 — Página no encontrada</div>;
 
 const AppRouter = () => {
