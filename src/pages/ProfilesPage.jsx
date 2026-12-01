@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Link } from 'react-router';
 import ProfileForm from '../components/profile/ProfileForm.jsx';
 import useProfiles from '../hooks/useProfiles.js';
+import Navbar from '../components/layout/Navbar.jsx';
 
 const ProfilesPage = () => {
   const { profiles, loading, error, addProfile, editProfile, removeProfile } = useProfiles();
@@ -48,26 +48,24 @@ const ProfilesPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 p-6">
-      <div className="max-w-2xl mx-auto">
+    <div className="min-h-screen bg-gray-100 dark:bg-gray-900 transition-colors">
+      <Navbar backTo="/profiles" backLabel="Selector de perfiles" />
 
+      <div className="max-w-2xl mx-auto px-6 py-6">
         <div className="flex items-center justify-between mb-6">
-          <h1 className="text-2xl font-bold text-gray-800">Mis perfiles</h1>
-          <Link to="/profiles" className="text-sm text-blue-600 hover:underline">
-            ← Volver al selector
-          </Link>
+          <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">Mis perfiles</h1>
         </div>
 
         {actionError && (
-          <div className="mb-4 p-3 bg-red-50 border border-red-300 rounded-md text-sm text-red-600">
+          <div className="mb-4 p-3 bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-800 rounded-md text-sm text-red-600 dark:text-red-300">
             {actionError}
           </div>
         )}
 
         {/* Formulario de creación */}
         {showCreateForm ? (
-          <div className="bg-white rounded-lg shadow p-6 mb-6">
-            <h2 className="text-lg font-semibold text-gray-700 mb-4">Nuevo perfil</h2>
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6 mb-6">
+            <h2 className="text-lg font-semibold text-gray-700 dark:text-gray-200 mb-4">Nuevo perfil</h2>
             <ProfileForm
               onSubmit={handleCreate}
               onCancel={() => setShowCreateForm(false)}
@@ -77,29 +75,29 @@ const ProfilesPage = () => {
         ) : (
           <button
             onClick={() => { setShowCreateForm(true); setEditingProfile(null); }}
-            className="w-full mb-6 py-2 border-2 border-dashed border-blue-300 rounded-lg text-sm text-blue-600 hover:border-blue-500 hover:bg-blue-50 transition-colors cursor-pointer"
+            className="w-full mb-6 py-2 border-2 border-dashed border-blue-300 dark:border-blue-700 rounded-lg text-sm text-blue-600 dark:text-blue-400 hover:border-blue-500 dark:hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-950/40 transition-colors cursor-pointer"
           >
             + Agregar nuevo perfil
           </button>
         )}
 
         {/* Lista de perfiles */}
-        {loading && <p className="text-center text-gray-500">Cargando perfiles...</p>}
+        {loading && <p className="text-center text-gray-500 dark:text-gray-400">Cargando perfiles...</p>}
 
         {error && (
-          <div className="p-4 bg-red-50 border border-red-300 rounded-md text-sm text-red-600">{error}</div>
+          <div className="p-4 bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-800 rounded-md text-sm text-red-600 dark:text-red-300">{error}</div>
         )}
 
         {!loading && profiles.length === 0 && !showCreateForm && (
-          <p className="text-center text-gray-400">No hay perfiles creados.</p>
+          <p className="text-center text-gray-400 dark:text-gray-500">No hay perfiles creados.</p>
         )}
 
         <div className="space-y-4">
           {profiles.map((profile) => (
-            <div key={profile._id} className="bg-white rounded-lg shadow p-4">
+            <div key={profile._id} className="bg-white dark:bg-gray-800 rounded-lg shadow p-4">
               {editingProfile?._id === profile._id ? (
                 <>
-                  <h2 className="text-sm font-semibold text-gray-600 mb-3">Editando: {profile.nombre}</h2>
+                  <h2 className="text-sm font-semibold text-gray-600 dark:text-gray-300 mb-3">Editando: {profile.nombre}</h2>
                   <ProfileForm
                     initialData={profile}
                     onSubmit={handleEdit}
@@ -110,30 +108,30 @@ const ProfilesPage = () => {
               ) : (
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center overflow-hidden shrink-0">
+                    <div className="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/50 flex items-center justify-center overflow-hidden shrink-0">
                       {profile.avatar ? (
                         <img src={profile.avatar} alt={profile.nombre} className="w-full h-full object-cover" />
                       ) : (
-                        <span className="text-lg font-bold text-blue-600">
+                        <span className="text-lg font-bold text-blue-600 dark:text-blue-300">
                           {profile.nombre.charAt(0).toUpperCase()}
                         </span>
                       )}
                     </div>
                     <div>
-                      <p className="font-semibold text-gray-800">{profile.nombre}</p>
-                      <p className="text-xs text-gray-500 capitalize">{profile.tipo} · {profile.edad} años</p>
+                      <p className="font-semibold text-gray-800 dark:text-gray-100">{profile.nombre}</p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400 capitalize">{profile.tipo} · {profile.edad} años</p>
                     </div>
                   </div>
                   <div className="flex gap-2">
                     <button
                       onClick={() => { setEditingProfile(profile); setShowCreateForm(false); }}
-                      className="px-3 py-1 text-xs bg-gray-100 text-gray-700 rounded hover:bg-gray-200 transition-colors cursor-pointer"
+                      className="px-3 py-1 text-xs bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 rounded hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors cursor-pointer"
                     >
                       Editar
                     </button>
                     <button
                       onClick={() => handleDelete(profile._id)}
-                      className="px-3 py-1 text-xs bg-red-100 text-red-600 rounded hover:bg-red-200 transition-colors cursor-pointer"
+                      className="px-3 py-1 text-xs bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-300 rounded hover:bg-red-200 dark:hover:bg-red-900/60 transition-colors cursor-pointer"
                     >
                       Eliminar
                     </button>

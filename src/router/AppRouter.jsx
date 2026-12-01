@@ -2,24 +2,30 @@ import { Route, Routes } from 'react-router';
 import AdminRoute from './AdminRoute.jsx';
 import ProfileRoute from './ProfileRoute.jsx';
 import ProtectedRoute from './ProtectedRoute.jsx';
+import HomePage from '../pages/HomePage.jsx';
 import LoginPage from '../pages/LoginPage.jsx';
 import RegisterPage from '../pages/RegisterPage.jsx';
 import ProfileSelectorPage from '../pages/ProfileSelectorPage.jsx';
 import ProfilesPage from '../pages/ProfilesPage.jsx';
 import CatalogPage from '../pages/CatalogPage.jsx';
+import GameDetailPage from '../pages/GameDetailPage.jsx';
+import WatchlistPage from '../pages/WatchlistPage.jsx';
+import AdminPage from '../pages/AdminPage.jsx';
 
-// Páginas — se implementarán en las Etapas 9 y 10.
-const GameDetailPage = () => <div className="p-8 text-center">Detalle de juego — Etapa 9</div>;
-const WatchlistPage = () => <div className="p-8 text-center">Watchlist — Etapa 9</div>;
-const AdminPage = () => <div className="p-8 text-center">Panel Admin — Etapa 10</div>;
-const NotFoundPage = () => <div className="p-8 text-center">404 — Página no encontrada</div>;
+const NotFoundPage = () => (
+  <div className="min-h-screen flex items-center justify-center bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-100 p-8 text-center transition-colors">
+    404 — Página no encontrada
+  </div>
+);
 
 const AppRouter = () => {
   return (
     <Routes>
       {/* Rutas públicas */}
+      <Route path="/" element={<HomePage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
+      <Route path="/games/public/:id" element={<GameDetailPage isPublic />} />
 
       {/* Rutas que requieren autenticación */}
       <Route element={<ProtectedRoute />}>
@@ -39,8 +45,6 @@ const AppRouter = () => {
         <Route path="/admin" element={<AdminPage />} />
       </Route>
 
-      {/* Redirigir raíz al login */}
-      <Route path="/" element={<LoginPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );

@@ -28,50 +28,52 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100 p-4">
-      <div className="w-full max-w-md bg-white rounded-lg shadow-md p-8">
-        <h1 className="text-2xl font-bold text-center text-gray-800 mb-2">Vault Games</h1>
-        <h2 className="text-lg text-center text-gray-600 mb-6">Iniciar sesión</h2>
+    <div className="min-h-screen flex items-center justify-center bg-gray-100 dark:bg-gray-900 p-4 transition-colors">
+      <div className="w-full max-w-md bg-white dark:bg-gray-800 rounded-lg shadow-md p-8">
+        <h1 className="text-2xl font-bold text-center text-gray-800 dark:text-gray-100 mb-2">Vault Games</h1>
+        <h2 className="text-lg text-center text-gray-600 dark:text-gray-300 mb-6">Iniciar sesión</h2>
 
         <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
               Correo electrónico
             </label>
             <input
               type="email"
               autoComplete="email"
-              className="w-full px-3 py-2 border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-              style={{ borderColor: errors.email ? '#ef4444' : '#d1d5db' }}
+              className={`w-full px-3 py-2 border rounded-md text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                errors.email ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
+              }`}
               {...register('email', {
                 required: 'El email es requerido',
                 pattern: { value: /^\S+@\S+\.\S+$/, message: 'Formato de email no válido' },
               })}
             />
             {errors.email && (
-              <p className="mt-1 text-xs text-red-500">{errors.email.message}</p>
+              <p className="mt-1 text-xs text-red-500 dark:text-red-400">{errors.email.message}</p>
             )}
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">
               Contraseña
             </label>
             <input
               type="password"
               autoComplete="current-password"
-              className="w-full px-3 py-2 border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-              style={{ borderColor: errors.password ? '#ef4444' : '#d1d5db' }}
+              className={`w-full px-3 py-2 border rounded-md text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                errors.password ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
+              }`}
               {...register('password', { required: 'La contraseña es requerida' })}
             />
             {errors.password && (
-              <p className="mt-1 text-xs text-red-500">{errors.password.message}</p>
+              <p className="mt-1 text-xs text-red-500 dark:text-red-400">{errors.password.message}</p>
             )}
           </div>
 
           {serverError && (
-            <div className="p-3 bg-red-50 border border-red-300 rounded-md text-sm text-red-600">
+            <div className="p-3 bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-800 rounded-md text-sm text-red-600 dark:text-red-300">
               {serverError}
             </div>
           )}
@@ -85,9 +87,9 @@ const LoginPage = () => {
           </button>
         </form>
 
-        <p className="mt-4 text-center text-sm text-gray-600">
+        <p className="mt-4 text-center text-sm text-gray-600 dark:text-gray-300">
           ¿No tenés cuenta?{' '}
-          <Link to="/register" className="text-blue-600 hover:underline">
+          <Link to="/register" className="text-blue-600 dark:text-blue-400 hover:underline">
             Registrarse
           </Link>
         </p>

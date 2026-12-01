@@ -31,39 +31,41 @@ const ProfileForm = ({ initialData = null, onSubmit, onCancel, isSubmitting }) =
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">Nombre *</label>
+        <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Nombre *</label>
         <input
           type="text"
-          className="w-full px-3 py-2 border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-          style={{ borderColor: errors.nombre ? '#ef4444' : '#d1d5db' }}
+          className={`w-full px-3 py-2 border rounded-md text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+            errors.nombre ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
+          }`}
           {...register('nombre', {
             required: 'El nombre es requerido',
             minLength: { value: 2, message: 'Mínimo 2 caracteres' },
           })}
         />
-        {errors.nombre && <p className="mt-1 text-xs text-red-500">{errors.nombre.message}</p>}
+        {errors.nombre && <p className="mt-1 text-xs text-red-500 dark:text-red-400">{errors.nombre.message}</p>}
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">Edad *</label>
+        <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Edad *</label>
         <input
           type="number"
           min="1"
-          className="w-full px-3 py-2 border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-          style={{ borderColor: errors.edad ? '#ef4444' : '#d1d5db' }}
+          className={`w-full px-3 py-2 border rounded-md text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+            errors.edad ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
+          }`}
           {...register('edad', {
             required: 'La edad es requerida',
             min: { value: 1, message: 'La edad mínima es 1' },
             valueAsNumber: true,
           })}
         />
-        {errors.edad && <p className="mt-1 text-xs text-red-500">{errors.edad.message}</p>}
+        {errors.edad && <p className="mt-1 text-xs text-red-500 dark:text-red-400">{errors.edad.message}</p>}
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">Tipo *</label>
+        <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Tipo *</label>
         <select
-          className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
           {...register('tipo', { required: 'El tipo es requerido' })}
         >
           {TIPOS.map((t) => (
@@ -72,15 +74,15 @@ const ProfileForm = ({ initialData = null, onSubmit, onCancel, isSubmitting }) =
             </option>
           ))}
         </select>
-        {errors.tipo && <p className="mt-1 text-xs text-red-500">{errors.tipo.message}</p>}
+        {errors.tipo && <p className="mt-1 text-xs text-red-500 dark:text-red-400">{errors.tipo.message}</p>}
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">URL de avatar (opcional)</label>
+        <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">URL de avatar (opcional)</label>
         <input
           type="text"
           placeholder="https://..."
-          className="w-full px-3 py-2 border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
           {...register('avatar')}
         />
       </div>
@@ -97,7 +99,7 @@ const ProfileForm = ({ initialData = null, onSubmit, onCancel, isSubmitting }) =
           <button
             type="button"
             onClick={onCancel}
-            className="flex-1 py-2 bg-gray-200 text-gray-700 rounded-md text-sm font-medium hover:bg-gray-300 transition-colors cursor-pointer"
+            className="flex-1 py-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 rounded-md text-sm font-medium hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors cursor-pointer"
           >
             Cancelar
           </button>
