@@ -96,41 +96,41 @@ const GameDetailPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 p-6">
+    <div className="min-h-screen bg-gray-100 dark:bg-gray-900 p-6 transition-colors">
       <div className="max-w-4xl mx-auto flex flex-col gap-6">
         <div className="flex items-center justify-between">
-          <Link to="/catalog" className="text-sm text-blue-600 hover:underline">
+          <Link to="/catalog" className="text-sm text-blue-600 dark:text-blue-400 hover:underline">
             ← Volver al catálogo
           </Link>
-          <Link to="/watchlist" className="text-sm text-blue-600 hover:underline">
+          <Link to="/watchlist" className="text-sm text-blue-600 dark:text-blue-400 hover:underline">
             Mi lista
           </Link>
         </div>
 
         {loading && (
-          <div className="bg-white rounded-lg shadow overflow-hidden animate-pulse">
-            <div className="h-72 bg-gray-200" />
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden animate-pulse">
+            <div className="h-72 bg-gray-200 dark:bg-gray-700" />
             <div className="p-6 flex flex-col gap-3">
-              <div className="h-6 bg-gray-200 rounded w-1/2" />
-              <div className="h-4 bg-gray-100 rounded w-1/3" />
-              <div className="h-20 bg-gray-100 rounded" />
+              <div className="h-6 bg-gray-200 dark:bg-gray-700 rounded w-1/2" />
+              <div className="h-4 bg-gray-100 dark:bg-gray-700/60 rounded w-1/3" />
+              <div className="h-20 bg-gray-100 dark:bg-gray-700/60 rounded" />
             </div>
           </div>
         )}
 
         {!loading && error && (
-          <div className="p-4 bg-red-50 border border-red-300 rounded-md text-sm text-red-600">
+          <div className="p-4 bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-800 rounded-md text-sm text-red-600 dark:text-red-300">
             {error}
           </div>
         )}
 
         {!loading && !error && game && (
-          <article className="bg-white rounded-lg shadow overflow-hidden">
-            <div className="h-72 bg-gray-200">
+          <article className="bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden">
+            <div className="h-72 bg-gray-200 dark:bg-gray-700">
               {game.portada ? (
                 <img src={game.portada} alt={game.titulo} className="w-full h-full object-cover" />
               ) : (
-                <div className="w-full h-full flex items-center justify-center text-gray-400 text-sm">
+                <div className="w-full h-full flex items-center justify-center text-gray-400 dark:text-gray-500 text-sm">
                   Sin imagen
                 </div>
               )}
@@ -139,8 +139,8 @@ const GameDetailPage = () => {
             <div className="p-6 flex flex-col gap-4">
               <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
                 <div>
-                  <h1 className="text-2xl font-bold text-gray-800">{game.titulo}</h1>
-                  <p className="text-sm text-gray-500 mt-1">
+                  <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">{game.titulo}</h1>
+                  <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
                     {game.desarrolladora} · {game.anioLanzamiento}
                   </p>
                 </div>
@@ -151,17 +151,17 @@ const GameDetailPage = () => {
                 )}
               </div>
 
-              <p className="text-sm text-gray-700 leading-relaxed">{game.descripcion}</p>
+              <p className="text-sm text-gray-700 dark:text-gray-200 leading-relaxed">{game.descripcion}</p>
 
               <div className="flex flex-wrap gap-2">
                 {game.genero.map((genre) => (
-                  <span key={genre} className="text-xs bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full">
+                  <span key={genre} className="text-xs bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 px-2 py-0.5 rounded-full">
                     {genre}
                   </span>
                 ))}
               </div>
 
-              <p className="text-sm text-gray-500">{game.plataformas.join(' · ')}</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">{game.plataformas.join(' · ')}</p>
 
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
                 <button
@@ -177,12 +177,12 @@ const GameDetailPage = () => {
                   {isUpdating ? 'Guardando...' : inWatchlist ? 'En mi lista' : 'Guardar'}
                 </button>
                 {inWatchlist && !isUpdating && (
-                  <p className="text-xs text-gray-500">Tocá de nuevo para quitarlo de la lista.</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400">Tocá de nuevo para quitarlo de la lista.</p>
                 )}
               </div>
 
               {actionError && (
-                <div className="p-3 bg-red-50 border border-red-300 rounded-md text-sm text-red-600">
+                <div className="p-3 bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-800 rounded-md text-sm text-red-600 dark:text-red-300">
                   {actionError}
                 </div>
               )}

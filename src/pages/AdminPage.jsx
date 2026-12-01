@@ -80,33 +80,33 @@ const AdminPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 p-6">
+    <div className="min-h-screen bg-gray-100 dark:bg-gray-900 p-6 transition-colors">
       <div className="max-w-6xl mx-auto flex flex-col gap-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-gray-800">Panel de administración</h1>
-            <p className="text-sm text-gray-500 mt-1">Gestión del catálogo de videojuegos</p>
+            <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">Panel de administración</h1>
+            <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">Gestión del catálogo de videojuegos</p>
           </div>
-          <Link to="/catalog" className="text-sm text-blue-600 hover:underline">
+          <Link to="/catalog" className="text-sm text-blue-600 dark:text-blue-400 hover:underline">
             ← Volver al catálogo
           </Link>
         </div>
 
         {actionError && (
-          <div className="p-4 bg-red-50 border border-red-300 rounded-md text-sm text-red-600">
+          <div className="p-4 bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-800 rounded-md text-sm text-red-600 dark:text-red-300">
             {actionError}
           </div>
         )}
 
         {/* Formulario de creación o edición */}
         {showCreateForm ? (
-          <div className="bg-white rounded-lg shadow p-6">
-            <h2 className="text-lg font-semibold text-gray-700 mb-4">Nuevo juego</h2>
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+            <h2 className="text-lg font-semibold text-gray-700 dark:text-gray-200 mb-4">Nuevo juego</h2>
             <GameForm onSubmit={handleCreate} onCancel={() => setShowCreateForm(false)} isSubmitting={isSubmitting} />
           </div>
         ) : editingGame ? (
-          <div className="bg-white rounded-lg shadow p-6">
-            <h2 className="text-lg font-semibold text-gray-700 mb-4">Editando: {editingGame.titulo}</h2>
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+            <h2 className="text-lg font-semibold text-gray-700 dark:text-gray-200 mb-4">Editando: {editingGame.titulo}</h2>
             <GameForm
               initialData={editingGame}
               onSubmit={handleEdit}
@@ -132,23 +132,23 @@ const AdminPage = () => {
               </button>
             </div>
 
-            {loading && <p className="text-center text-gray-500">Cargando juegos...</p>}
+            {loading && <p className="text-center text-gray-500 dark:text-gray-400">Cargando juegos...</p>}
 
             {error && (
-              <div className="p-4 bg-red-50 border border-red-300 rounded-md text-sm text-red-600">
+              <div className="p-4 bg-red-50 dark:bg-red-950/60 border border-red-300 dark:border-red-800 rounded-md text-sm text-red-600 dark:text-red-300">
                 {error}
               </div>
             )}
 
             {!loading && !error && games.length === 0 && (
-              <p className="text-center text-gray-400">No hay juegos en el catálogo.</p>
+              <p className="text-center text-gray-400 dark:text-gray-500">No hay juegos en el catálogo.</p>
             )}
 
             {!loading && !error && games.length > 0 && (
-              <div className="bg-white rounded-lg shadow overflow-hidden">
+              <div className="bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm text-left">
-                    <thead className="bg-gray-50 text-gray-600">
+                    <thead className="bg-gray-50 dark:bg-gray-700/50 text-gray-600 dark:text-gray-300">
                       <tr>
                         <th className="px-4 py-3 font-medium">Título</th>
                         <th className="px-4 py-3 font-medium">Género</th>
@@ -159,9 +159,9 @@ const AdminPage = () => {
                         <th className="px-4 py-3 font-medium">Acciones</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-gray-100">
+                    <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
                       {games.map((game) => (
-                        <tr key={game._id} className="text-gray-800">
+                        <tr key={game._id} className="text-gray-800 dark:text-gray-100">
                           <td className="px-4 py-3 font-medium">{game.titulo}</td>
                           <td className="px-4 py-3">{game.genero.join(', ')}</td>
                           <td className="px-4 py-3">{game.plataformas.join(', ')}</td>
@@ -176,14 +176,14 @@ const AdminPage = () => {
                                   setShowCreateForm(false);
                                   setEditingGame(game);
                                 }}
-                                className="px-3 py-1 text-xs bg-gray-100 text-gray-700 rounded hover:bg-gray-200 transition-colors cursor-pointer"
+                                className="px-3 py-1 text-xs bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 rounded hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors cursor-pointer"
                               >
                                 Editar
                               </button>
                               <button
                                 type="button"
                                 onClick={() => handleDelete(game._id)}
-                                className="px-3 py-1 text-xs bg-red-100 text-red-600 rounded hover:bg-red-200 transition-colors cursor-pointer"
+                                className="px-3 py-1 text-xs bg-red-100 dark:bg-red-900/40 text-red-600 dark:text-red-300 rounded hover:bg-red-200 dark:hover:bg-red-900/60 transition-colors cursor-pointer"
                               >
                                 Eliminar
                               </button>

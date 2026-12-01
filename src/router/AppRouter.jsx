@@ -11,7 +11,11 @@ import GameDetailPage from '../pages/GameDetailPage.jsx';
 import WatchlistPage from '../pages/WatchlistPage.jsx';
 import AdminPage from '../pages/AdminPage.jsx';
 
-const NotFoundPage = () => <div className="p-8 text-center">404 — Página no encontrada</div>;
+const NotFoundPage = () => (
+  <div className="min-h-screen flex items-center justify-center bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-100 p-8 text-center transition-colors">
+    404 — Página no encontrada
+  </div>
+);
 
 const AppRouter = () => {
   return (

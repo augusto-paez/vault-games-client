@@ -16,10 +16,10 @@ const GameFilters = ({ filters, onFilterChange, onReset }) => {
   const hasActiveFilters = filters.search || filters.genre || filters.platform;
 
   return (
-    <div className="bg-white rounded-lg shadow p-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:flex-wrap">
+    <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:flex-wrap">
       {/* Búsqueda de texto */}
       <div className="flex-1 min-w-48">
-        <label htmlFor="search" className="block text-xs font-medium text-gray-600 mb-1">
+        <label htmlFor="search" className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">
           Buscar
         </label>
         <input
@@ -29,13 +29,13 @@ const GameFilters = ({ filters, onFilterChange, onReset }) => {
           value={filters.search}
           onChange={handleChange}
           placeholder="Título o descripción..."
-          className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+          className="w-full border border-gray-300 dark:border-gray-600 rounded-md px-3 py-2 text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400"
         />
       </div>
 
       {/* Filtro por género */}
       <div className="min-w-40">
-        <label htmlFor="genre" className="block text-xs font-medium text-gray-600 mb-1">
+        <label htmlFor="genre" className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">
           Género
         </label>
         <select
@@ -43,7 +43,7 @@ const GameFilters = ({ filters, onFilterChange, onReset }) => {
           name="genre"
           value={filters.genre}
           onChange={handleChange}
-          className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white"
+          className="w-full border border-gray-300 dark:border-gray-600 rounded-md px-3 py-2 text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-400"
         >
           <option value="">Todos</option>
           {GENRES.map((g) => (
@@ -54,7 +54,7 @@ const GameFilters = ({ filters, onFilterChange, onReset }) => {
 
       {/* Filtro por plataforma */}
       <div className="min-w-44">
-        <label htmlFor="platform" className="block text-xs font-medium text-gray-600 mb-1">
+        <label htmlFor="platform" className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">
           Plataforma
         </label>
         <select
@@ -62,7 +62,7 @@ const GameFilters = ({ filters, onFilterChange, onReset }) => {
           name="platform"
           value={filters.platform}
           onChange={handleChange}
-          className="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400 bg-white"
+          className="w-full border border-gray-300 dark:border-gray-600 rounded-md px-3 py-2 text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-400"
         >
           <option value="">Todas</option>
           {PLATFORMS.map((p) => (
@@ -76,7 +76,7 @@ const GameFilters = ({ filters, onFilterChange, onReset }) => {
         <button
           type="button"
           onClick={onReset}
-          className="text-sm text-gray-500 hover:text-red-500 transition-colors px-2 py-2 self-end"
+          className="text-sm text-gray-500 dark:text-gray-400 hover:text-red-500 dark:hover:text-red-400 transition-colors px-2 py-2 self-end cursor-pointer"
         >
           Limpiar filtros
         </button>

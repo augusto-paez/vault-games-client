@@ -58,29 +58,31 @@ const GameForm = ({ initialData = null, onSubmit, onCancel, isSubmitting }) => {
   return (
     <form onSubmit={handleSubmit(handleSubmitData)} noValidate className="space-y-4">
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">Título *</label>
+        <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Título *</label>
         <input
           type="text"
-          className="w-full px-3 py-2 border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-          style={{ borderColor: errors.titulo ? '#ef4444' : '#d1d5db' }}
+          className={`w-full px-3 py-2 border rounded-md text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+            errors.titulo ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
+          }`}
           {...register('titulo', { required: 'El título es requerido' })}
         />
-        {errors.titulo && <p className="mt-1 text-xs text-red-500">{errors.titulo.message}</p>}
+        {errors.titulo && <p className="mt-1 text-xs text-red-500 dark:text-red-400">{errors.titulo.message}</p>}
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">Descripción *</label>
+        <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Descripción *</label>
         <textarea
           rows={3}
-          className="w-full px-3 py-2 border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-          style={{ borderColor: errors.descripcion ? '#ef4444' : '#d1d5db' }}
+          className={`w-full px-3 py-2 border rounded-md text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+            errors.descripcion ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
+          }`}
           {...register('descripcion', { required: 'La descripción es requerida' })}
         />
-        {errors.descripcion && <p className="mt-1 text-xs text-red-500">{errors.descripcion.message}</p>}
+        {errors.descripcion && <p className="mt-1 text-xs text-red-500 dark:text-red-400">{errors.descripcion.message}</p>}
       </div>
 
       <div>
-        <span className="block text-sm font-medium text-gray-700 mb-1">Géneros *</span>
+        <span className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Géneros *</span>
         <Controller
           name="genero"
           control={control}
@@ -90,7 +92,7 @@ const GameForm = ({ initialData = null, onSubmit, onCancel, isSubmitting }) => {
           render={({ field }) => (
             <div className="flex flex-wrap gap-3">
               {GENRES.map((g) => (
-                <label key={g} className="flex items-center gap-2 text-sm text-gray-700">
+                <label key={g} className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-200">
                   <input
                     type="checkbox"
                     className="accent-blue-600"
@@ -103,11 +105,11 @@ const GameForm = ({ initialData = null, onSubmit, onCancel, isSubmitting }) => {
             </div>
           )}
         />
-        {errors.genero && <p className="mt-1 text-xs text-red-500">{errors.genero.message}</p>}
+        {errors.genero && <p className="mt-1 text-xs text-red-500 dark:text-red-400">{errors.genero.message}</p>}
       </div>
 
       <div>
-        <span className="block text-sm font-medium text-gray-700 mb-1">Plataformas *</span>
+        <span className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Plataformas *</span>
         <Controller
           name="plataformas"
           control={control}
@@ -117,7 +119,7 @@ const GameForm = ({ initialData = null, onSubmit, onCancel, isSubmitting }) => {
           render={({ field }) => (
             <div className="flex flex-wrap gap-3">
               {PLATFORMS.map((p) => (
-                <label key={p} className="flex items-center gap-2 text-sm text-gray-700">
+                <label key={p} className="flex items-center gap-2 text-sm text-gray-700 dark:text-gray-200">
                   <input
                     type="checkbox"
                     className="accent-blue-600"
@@ -130,28 +132,30 @@ const GameForm = ({ initialData = null, onSubmit, onCancel, isSubmitting }) => {
             </div>
           )}
         />
-        {errors.plataformas && <p className="mt-1 text-xs text-red-500">{errors.plataformas.message}</p>}
+        {errors.plataformas && <p className="mt-1 text-xs text-red-500 dark:text-red-400">{errors.plataformas.message}</p>}
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Edad mínima</label>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Edad mínima</label>
           <input
             type="number"
             min="0"
-            className="w-full px-3 py-2 border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-            style={{ borderColor: errors.edadMinima ? '#ef4444' : '#d1d5db' }}
+            className={`w-full px-3 py-2 border rounded-md text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+              errors.edadMinima ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
+            }`}
             {...register('edadMinima', { valueAsNumber: true, min: { value: 0, message: 'La edad mínima no puede ser negativa' } })}
           />
-          {errors.edadMinima && <p className="mt-1 text-xs text-red-500">{errors.edadMinima.message}</p>}
+          {errors.edadMinima && <p className="mt-1 text-xs text-red-500 dark:text-red-400">{errors.edadMinima.message}</p>}
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Año de lanzamiento *</label>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Año de lanzamiento *</label>
           <input
             type="number"
-            className="w-full px-3 py-2 border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-            style={{ borderColor: errors.anioLanzamiento ? '#ef4444' : '#d1d5db' }}
+            className={`w-full px-3 py-2 border rounded-md text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+              errors.anioLanzamiento ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
+            }`}
             {...register('anioLanzamiento', {
               required: 'El año de lanzamiento es requerido',
               validate: (value) => {
@@ -161,29 +165,31 @@ const GameForm = ({ initialData = null, onSubmit, onCancel, isSubmitting }) => {
               },
             })}
           />
-          {errors.anioLanzamiento && <p className="mt-1 text-xs text-red-500">{errors.anioLanzamiento.message}</p>}
+          {errors.anioLanzamiento && <p className="mt-1 text-xs text-red-500 dark:text-red-400">{errors.anioLanzamiento.message}</p>}
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Desarrolladora *</label>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Desarrolladora *</label>
           <input
             type="text"
-            className="w-full px-3 py-2 border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-            style={{ borderColor: errors.desarrolladora ? '#ef4444' : '#d1d5db' }}
+            className={`w-full px-3 py-2 border rounded-md text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+              errors.desarrolladora ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
+            }`}
             {...register('desarrolladora', { required: 'La desarrolladora es requerida' })}
           />
-          {errors.desarrolladora && <p className="mt-1 text-xs text-red-500">{errors.desarrolladora.message}</p>}
+          {errors.desarrolladora && <p className="mt-1 text-xs text-red-500 dark:text-red-400">{errors.desarrolladora.message}</p>}
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Portada (URL) *</label>
+          <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Portada (URL) *</label>
           <input
             type="text"
-            className="w-full px-3 py-2 border rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-            style={{ borderColor: errors.portada ? '#ef4444' : '#d1d5db' }}
+            className={`w-full px-3 py-2 border rounded-md text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+              errors.portada ? 'border-red-500' : 'border-gray-300 dark:border-gray-600'
+            }`}
             {...register('portada', { required: 'La portada es requerida' })}
           />
-          {errors.portada && <p className="mt-1 text-xs text-red-500">{errors.portada.message}</p>}
+          {errors.portada && <p className="mt-1 text-xs text-red-500 dark:text-red-400">{errors.portada.message}</p>}
         </div>
       </div>
 
@@ -199,7 +205,7 @@ const GameForm = ({ initialData = null, onSubmit, onCancel, isSubmitting }) => {
           <button
             type="button"
             onClick={onCancel}
-            className="flex-1 py-2 bg-gray-200 text-gray-700 rounded-md text-sm font-medium hover:bg-gray-300 transition-colors cursor-pointer"
+            className="flex-1 py-2 bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-200 rounded-md text-sm font-medium hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors cursor-pointer"
           >
             Cancelar
           </button>
