@@ -1,6 +1,7 @@
-import { Link, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import { useProfile } from '../context/ProfileContext.jsx';
 import useProfiles from '../hooks/useProfiles.js';
+import Navbar from '../components/layout/Navbar.jsx';
 
 const ProfileSelectorPage = () => {
   const { profiles, loading, error } = useProfiles();
@@ -13,16 +14,18 @@ const ProfileSelectorPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 dark:bg-gray-900 p-6 transition-colors">
-      <div className="max-w-2xl mx-auto">
+    <div className="min-h-screen bg-gray-100 dark:bg-gray-900 transition-colors">
+      <Navbar />
+
+      <div className="max-w-2xl mx-auto px-6 py-6">
         <div className="flex items-center justify-between mb-6">
           <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">¿Quién está jugando?</h1>
-          <Link
-            to="/profiles/manage"
+          <a
+            href="/profiles/manage"
             className="text-sm text-blue-600 dark:text-blue-400 hover:underline"
           >
             Administrar perfiles
-          </Link>
+          </a>
         </div>
 
         {loading && (
@@ -38,12 +41,12 @@ const ProfileSelectorPage = () => {
         {!loading && !error && profiles.length === 0 && (
           <div className="text-center py-12">
             <p className="text-gray-500 dark:text-gray-400 mb-4">No tenés perfiles creados todavía.</p>
-            <Link
-              to="/profiles/manage"
+            <a
+              href="/profiles/manage"
               className="inline-block px-4 py-2 bg-blue-600 text-white rounded-md text-sm hover:bg-blue-700 transition-colors"
             >
               Crear primer perfil
-            </Link>
+            </a>
           </div>
         )}
 

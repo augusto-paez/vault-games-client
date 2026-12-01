@@ -4,6 +4,7 @@ import useGames from '../hooks/useGames.js';
 import GameCard from '../components/game/GameCard.jsx';
 import GameFilters from '../components/game/GameFilters.jsx';
 import GamePagination from '../components/game/GamePagination.jsx';
+import Navbar from '../components/layout/Navbar.jsx';
 
 const CatalogPage = () => {
   const { activeProfile } = useProfile();
@@ -21,9 +22,16 @@ const CatalogPage = () => {
   } = useGames(activeProfile);
 
   return (
-    <div className="min-h-screen bg-gray-100 dark:bg-gray-900 p-6 transition-colors">
-      <div className="max-w-6xl mx-auto flex flex-col gap-6">
+    <div className="min-h-screen bg-gray-100 dark:bg-gray-900 transition-colors">
+      <Navbar
+        actions={
+          <Link to="/watchlist" className="text-sm text-blue-600 dark:text-blue-400 hover:underline">
+            Mi lista
+          </Link>
+        }
+      />
 
+      <div className="max-w-6xl mx-auto px-6 py-6 flex flex-col gap-6">
         {/* Encabezado */}
         <div className="flex items-center justify-between">
           <div>
@@ -34,16 +42,11 @@ const CatalogPage = () => {
               </p>
             )}
           </div>
-          <div className="flex items-center gap-4">
-            <Link to="/watchlist" className="text-sm text-blue-600 dark:text-blue-400 hover:underline">
-              Mi lista
-            </Link>
-            {!loading && total > 0 && (
-              <p className="text-sm text-gray-500 dark:text-gray-400">
-                {total} {total === 1 ? 'juego' : 'juegos'}
-              </p>
-            )}
-          </div>
+          {!loading && total > 0 && (
+            <p className="text-sm text-gray-500 dark:text-gray-400">
+              {total} {total === 1 ? 'juego' : 'juegos'}
+            </p>
+          )}
         </div>
 
         {/* Filtros */}

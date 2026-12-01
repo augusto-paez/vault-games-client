@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { getGameById } from '../api/game.api.js';
 import { addToWatchlist, getProfileById, removeFromWatchlist } from '../api/profile.api.js';
+import { useAuth } from '../context/AuthContext.jsx';
 import { useProfile } from '../context/ProfileContext.jsx';
+import Navbar from '../components/layout/Navbar.jsx';
 
 const gameIdOf = (item) => {
   if (!item) return '';
@@ -10,8 +12,9 @@ const gameIdOf = (item) => {
   return String(item._id ?? '');
 };
 
-const GameDetailPage = () => {
+const GameDetailPage = ({ isPublic = false }) => {
   const { id } = useParams();
+  const { isAuthenticated } = useAuth();
   const { activeProfile } = useProfile();
 
   const [game, setGame] = useState(null);
@@ -96,16 +99,27 @@ const GameDetailPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 dark:bg-gray-900 p-6 transition-colors">
-      <div className="max-w-4xl mx-auto flex flex-col gap-6">
-        <div className="flex items-center justify-between">
-          <Link to="/catalog" className="text-sm text-blue-600 dark:text-blue-400 hover:underline">
-            ← Volver al catálogo
-          </Link>
-          <Link to="/watchlist" className="text-sm text-blue-600 dark:text-blue-400 hover:underline">
-            Mi lista
-          </Link>
-        </div>
+    <div className="min-h-screen bg-gray-100 dark:bg-gray-900 transition-colors">
+      {!isPublic && (
+        <Navbar
+          backTo="/catalog"
+          backLabel="Catálogo"
+          actions={
+            <Link to="/watchlist" className="text-sm text-blue-600 dark:text-blue-400 hover:underline">
+              Mi lista
+            </Link>
+          }
+        />
+      )}
+
+      <div className="max-w-4xl mx-auto px-6 py-6 flex flex-col gap-6">
+        {isPublic && (
+          <div className="flex items-center justify-between">
+            <Link to="/" className="text-sm text-blue-600 dark:text-blue-400 hover:underline">
+              ← Volver al inicio
+            </Link>
+          </div>
+        )}
 
         {loading && (
           <div className="bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden animate-pulse">
@@ -164,20 +178,31 @@ const GameDetailPage = () => {
               <p className="text-sm text-gray-500 dark:text-gray-400">{game.plataformas.join(' · ')}</p>
 
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-                <button
-                  type="button"
-                  onClick={handleToggleWatchlist}
-                  disabled={isUpdating}
-                  className={`px-4 py-2 rounded-md text-sm font-medium transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer ${
-                    inWatchlist
-                      ? 'bg-green-600 text-white hover:bg-green-700'
-                      : 'bg-blue-600 text-white hover:bg-blue-700'
-                  }`}
-                >
-                  {isUpdating ? 'Guardando...' : inWatchlist ? 'En mi lista' : 'Guardar'}
-                </button>
-                {inWatchlist && !isUpdating && (
-                  <p className="text-xs text-gray-500 dark:text-gray-400">Tocá de nuevo para quitarlo de la lista.</p>
+                {isAuthenticated && activeProfile ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={handleToggleWatchlist}
+                      disabled={isUpdating}
+                      className={`px-4 py-2 rounded-md text-sm font-medium transition-colors disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer ${
+                        inWatchlist
+                          ? 'bg-green-600 text-white hover:bg-green-700'
+                          : 'bg-blue-600 text-white hover:bg-blue-700'
+                      }`}
+                    >
+                      {isUpdating ? 'Guardando...' : inWatchlist ? 'En mi lista' : 'Guardar'}
+                    </button>
+                    {inWatchlist && !isUpdating && (
+                      <p className="text-xs text-gray-500 dark:text-gray-400">Tocá de nuevo para quitarlo de la lista.</p>
+                    )}
+                  </>
+                ) : (
+                  <div className="flex items-center gap-3 p-3 bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 rounded-md">
+                    <p className="text-sm text-gray-700 dark:text-gray-200">
+                      <Link to="/login" className="text-blue-600 dark:text-blue-400 hover:underline font-medium">Iniciá sesión</Link>
+                      {' '}para guardar este juego en tu lista.
+                    </p>
+                  </div>
                 )}
               </div>
 

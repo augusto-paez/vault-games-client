@@ -1,11 +1,12 @@
 import { Link } from 'react-router';
 
-const GameCard = ({ game }) => {
+const GameCard = ({ game, isPublic = false }) => {
   const { _id, titulo, portada, genero, plataformas, edadMinima, anioLanzamiento } = game;
+  const to = isPublic ? `/games/public/${_id}` : `/games/${_id}`;
 
   return (
     <Link
-      to={`/games/${_id}`}
+      to={to}
       className="group bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden flex flex-col hover:shadow-md hover:ring-2 hover:ring-blue-400 transition-all"
     >
       {/* Imagen de portada */}

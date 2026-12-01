@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Link } from 'react-router';
 import ProfileForm from '../components/profile/ProfileForm.jsx';
 import useProfiles from '../hooks/useProfiles.js';
+import Navbar from '../components/layout/Navbar.jsx';
 
 const ProfilesPage = () => {
   const { profiles, loading, error, addProfile, editProfile, removeProfile } = useProfiles();
@@ -48,14 +48,12 @@ const ProfilesPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 dark:bg-gray-900 p-6 transition-colors">
-      <div className="max-w-2xl mx-auto">
+    <div className="min-h-screen bg-gray-100 dark:bg-gray-900 transition-colors">
+      <Navbar backTo="/profiles" backLabel="Selector de perfiles" />
 
+      <div className="max-w-2xl mx-auto px-6 py-6">
         <div className="flex items-center justify-between mb-6">
           <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">Mis perfiles</h1>
-          <Link to="/profiles" className="text-sm text-blue-600 dark:text-blue-400 hover:underline">
-            ← Volver al selector
-          </Link>
         </div>
 
         {actionError && (

@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router';
 import AdminRoute from './AdminRoute.jsx';
 import ProfileRoute from './ProfileRoute.jsx';
 import ProtectedRoute from './ProtectedRoute.jsx';
+import HomePage from '../pages/HomePage.jsx';
 import LoginPage from '../pages/LoginPage.jsx';
 import RegisterPage from '../pages/RegisterPage.jsx';
 import ProfileSelectorPage from '../pages/ProfileSelectorPage.jsx';
@@ -21,8 +22,10 @@ const AppRouter = () => {
   return (
     <Routes>
       {/* Rutas públicas */}
+      <Route path="/" element={<HomePage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
+      <Route path="/games/public/:id" element={<GameDetailPage isPublic />} />
 
       {/* Rutas que requieren autenticación */}
       <Route element={<ProtectedRoute />}>
@@ -42,8 +45,6 @@ const AppRouter = () => {
         <Route path="/admin" element={<AdminPage />} />
       </Route>
 
-      {/* Redirigir raíz al login */}
-      <Route path="/" element={<LoginPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );

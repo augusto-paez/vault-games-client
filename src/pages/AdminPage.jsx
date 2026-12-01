@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { useNavigate } from 'react-router';
 import { createGame, deleteGame, getGames, updateGame } from '../api/game.api.js';
 import GameForm from '../components/game/GameForm.jsx';
+import Navbar from '../components/layout/Navbar.jsx';
 
 // En la tabla de administración se listan más juegos por página que en el catálogo.
 const ADMIN_GAMES_LIMIT = 100;
@@ -80,16 +81,13 @@ const AdminPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-100 dark:bg-gray-900 p-6 transition-colors">
-      <div className="max-w-6xl mx-auto flex flex-col gap-6">
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">Panel de administración</h1>
-            <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">Gestión del catálogo de videojuegos</p>
-          </div>
-          <Link to="/catalog" className="text-sm text-blue-600 dark:text-blue-400 hover:underline">
-            ← Volver al catálogo
-          </Link>
+    <div className="min-h-screen bg-gray-100 dark:bg-gray-900 transition-colors">
+      <Navbar backTo="/catalog" backLabel="Catálogo" />
+
+      <div className="max-w-6xl mx-auto px-6 py-6 flex flex-col gap-6">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">Panel de administración</h1>
+          <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">Gestión del catálogo de videojuegos</p>
         </div>
 
         {actionError && (
