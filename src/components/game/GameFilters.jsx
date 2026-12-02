@@ -7,10 +7,18 @@ export const PLATFORMS = [
   'PC', 'PS4', 'PS5', 'Xbox One', 'Xbox Series', 'Nintendo Switch', 'Mobile',
 ];
 
-const GameFilters = ({ filters, onFilterChange, onReset }) => {
-  const handleChange = (e) => {
+const GameFilters = ({ filters, onFilterChange, onSearch, onReset }) => {
+  const handleSelectChange = (e) => {
     const { name, value } = e.target;
     onFilterChange({ [name]: value });
+  };
+
+  const handleSearchChange = (e) => {
+    onFilterChange({ search: e.target.value });
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter') onSearch();
   };
 
   const hasActiveFilters = filters.search || filters.genre || filters.platform;
@@ -22,15 +30,28 @@ const GameFilters = ({ filters, onFilterChange, onReset }) => {
         <label htmlFor="search" className="block text-xs font-medium text-gray-600 dark:text-gray-300 mb-1">
           Buscar
         </label>
-        <input
-          id="search"
-          type="text"
-          name="search"
-          value={filters.search}
-          onChange={handleChange}
-          placeholder="Título o descripción..."
-          className="w-full border border-gray-300 dark:border-gray-600 rounded-md px-3 py-2 text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400"
-        />
+        <div className="flex gap-2">
+          <input
+            id="search"
+            type="text"
+            name="search"
+            value={filters.search}
+            onChange={handleSearchChange}
+            onKeyDown={handleKeyDown}
+            placeholder="Título o descripción..."
+            className="flex-1 border border-gray-300 dark:border-gray-600 rounded-md px-3 py-2 text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400"
+          />
+          <button
+            type="button"
+            onClick={onSearch}
+            className="px-3 py-2 rounded-md bg-blue-600 hover:bg-blue-700 text-white transition-colors cursor-pointer"
+            aria-label="Buscar"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35m0 0A7 7 0 1 0 6.65 6.65a7 7 0 0 0 9.9 9.9z" />
+            </svg>
+          </button>
+        </div>
       </div>
 
       {/* Filtro por género */}
@@ -42,7 +63,7 @@ const GameFilters = ({ filters, onFilterChange, onReset }) => {
           id="genre"
           name="genre"
           value={filters.genre}
-          onChange={handleChange}
+          onChange={handleSelectChange}
           className="w-full border border-gray-300 dark:border-gray-600 rounded-md px-3 py-2 text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-400"
         >
           <option value="">Todos</option>
@@ -61,7 +82,7 @@ const GameFilters = ({ filters, onFilterChange, onReset }) => {
           id="platform"
           name="platform"
           value={filters.platform}
-          onChange={handleChange}
+          onChange={handleSelectChange}
           className="w-full border border-gray-300 dark:border-gray-600 rounded-md px-3 py-2 text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-400"
         >
           <option value="">Todas</option>

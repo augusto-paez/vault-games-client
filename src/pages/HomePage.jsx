@@ -17,6 +17,7 @@ const HomePage = () => {
     total,
     setPage,
     updateFilters,
+    applySearch,
     resetFilters,
   } = useGames(null);
 
@@ -25,7 +26,10 @@ const HomePage = () => {
       {/* Navbar */}
       <header className="bg-white dark:bg-gray-800 shadow-sm">
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-          <span className="text-xl font-bold text-gray-800 dark:text-gray-100">🎮 Vault Games</span>
+          <span className="text-xl font-bold text-gray-800 dark:text-gray-100 flex items-center gap-2">
+            <img src="/favicon.svg" alt="Vault Games" className="w-6 h-6" />
+            Vault Games
+          </span>
           <div className="flex items-center gap-3">
             {isAuthenticated ? (
               <Link
@@ -72,6 +76,7 @@ const HomePage = () => {
         <GameFilters
           filters={filters}
           onFilterChange={updateFilters}
+          onSearch={applySearch}
           onReset={resetFilters}
         />
 
@@ -129,28 +134,7 @@ const HomePage = () => {
           </>
         )}
 
-        {/* CTA para usuarios no autenticados */}
-        {!isAuthenticated && !loading && games.length > 0 && (
-          <div className="mt-2 p-6 bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 rounded-lg text-center">
-            <p className="text-gray-700 dark:text-gray-200 font-medium mb-3">
-              ¿Querés guardar juegos en tu lista?
-            </p>
-            <div className="flex items-center justify-center gap-3">
-              <Link
-                to="/register"
-                className="px-5 py-2 rounded-md text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 transition-colors"
-              >
-                Crear cuenta
-              </Link>
-              <Link
-                to="/login"
-                className="px-5 py-2 rounded-md text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline"
-              >
-                Iniciar sesión
-              </Link>
-            </div>
-          </div>
-        )}
+
       </main>
     </div>
   );
