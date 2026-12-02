@@ -49,7 +49,6 @@ const useProfiles = () => {
     profiles,
     loading,
     error,
-    fetchProfiles,
     addProfile,
     editProfile,
     removeProfile,

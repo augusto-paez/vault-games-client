@@ -18,6 +18,7 @@ const CatalogPage = () => {
     total,
     setPage,
     updateFilters,
+    applySearch,
     resetFilters,
   } = useGames(activeProfile);
 
@@ -53,6 +54,7 @@ const CatalogPage = () => {
         <GameFilters
           filters={filters}
           onFilterChange={updateFilters}
+          onSearch={applySearch}
           onReset={resetFilters}
         />
 

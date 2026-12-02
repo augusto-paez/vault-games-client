@@ -2,7 +2,7 @@ import { BrowserRouter } from 'react-router';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { ProfileProvider } from './context/ProfileContext.jsx';
 import { ThemeProvider } from './context/ThemeContext.jsx';
-import ThemeToggle from './components/common/ThemeToggle.jsx';
+import Footer from './components/layout/Footer.jsx';
 import AppRouter from './router/AppRouter.jsx';
 
 const App = () => {
@@ -11,8 +11,10 @@ const App = () => {
       <BrowserRouter>
         <AuthProvider>
           <ProfileProvider>
-            <AppRouter />
-            <ThemeToggle />
+            <div className="flex flex-col min-h-screen">
+              <AppRouter />
+              <Footer />
+            </div>
           </ProfileProvider>
         </AuthProvider>
       </BrowserRouter>
