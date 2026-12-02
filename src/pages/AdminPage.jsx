@@ -82,7 +82,7 @@ const AdminPage = () => {
 
   return (
     <div className="min-h-screen bg-gray-100 dark:bg-gray-900 transition-colors">
-      <Navbar backTo="/catalog" backLabel="Catálogo" />
+      <Navbar />
 
       <div className="max-w-6xl mx-auto px-6 py-6 flex flex-col gap-6">
         <div>

@@ -1,6 +1,6 @@
 # Vault Games Client
 
-Frontend del Trabajo Práctico Final de la diplomatura Fullstack MERN. Interfaz web para explorar el catálogo de videojuegos, gestionar perfiles y mantener listas personales de juegos.
+Interfaz web para explorar el catálogo de videojuegos, gestionar perfiles y mantener listas personales de juegos.
 
 ## Stack
 

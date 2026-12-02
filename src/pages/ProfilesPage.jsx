@@ -49,7 +49,7 @@ const ProfilesPage = () => {
 
   return (
     <div className="min-h-screen bg-gray-100 dark:bg-gray-900 transition-colors">
-      <Navbar backTo="/profiles" backLabel="Selector de perfiles" />
+      <Navbar />
 
       <div className="max-w-2xl mx-auto px-6 py-6">
         <div className="flex items-center justify-between mb-6">
