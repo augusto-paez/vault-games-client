@@ -5,3 +5,10 @@
   raíz tiene la clase "dark" (gestionado en la Etapa 11).
 */
 @custom-variant dark (&:where(.dark, .dark *));
+
+.font-pixel {
+  font-family: 'Silkscreen', system-ui, monospace;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: unset;
+  image-rendering: pixelated;
+}
