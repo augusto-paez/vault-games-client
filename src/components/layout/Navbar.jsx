@@ -1,162 +1,211 @@
-import { useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useNavigate } from 'react-router';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useProfile } from '../../context/ProfileContext.jsx';
 import { useTheme } from '../../context/ThemeContext.jsx';
 
-/**
- * Navbar compartido para todas las páginas que requieren sesión.
- *
- * Props:
- *  - backTo:    ruta del link "volver" (string, opcional)
- *  - backLabel: texto del link "volver" (string, opcional)
- *  - actions:   nodos adicionales a mostrar en el lado derecho (ReactNode, opcional)
- */
-const Navbar = ({ backTo, backLabel, actions }) => {
-  const { user, logout } = useAuth();
+const Navbar = () => {
+  const { user, isAuthenticated, logout } = useAuth();
   const { clearProfile } = useProfile();
   const { isDark, toggleTheme } = useTheme();
   const navigate = useNavigate();
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
+        setDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   const handleLogout = () => {
+    setDropdownOpen(false);
     clearProfile();
     logout();
     navigate('/');
   };
 
+  const navLinkClass = ({ isActive }) =>
+    `text-sm font-medium transition-colors ${
+      isActive
+        ? 'text-blue-600 dark:text-blue-400'
+        : 'text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400'
+    }`;
+
+  // Inicial del email para el avatar
+  const avatarLetter = user?.email?.charAt(0).toUpperCase() ?? '?';
+
   return (
-    <>
-      <header className="bg-white dark:bg-gray-800 shadow-sm">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
-          {/* Izquierda: logo + link volver */}
-          <div className="flex items-center gap-4">
-            <Link to="/catalog" className="text-lg font-bold text-gray-800 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors flex items-center gap-2">
-              <img src="/favicon.svg" alt="Vault Games" className="w-6 h-6" />
-              Vault Games
-            </Link>
-            {backTo && (
-              <Link to={backTo} className="text-sm text-blue-600 dark:text-blue-400 hover:underline hidden sm:inline">
-                ← {backLabel ?? 'Volver'}
-              </Link>
-            )}
-          </div>
+    <header className="bg-white dark:bg-slate-900 shadow-sm">
+      <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-4 relative">
 
-          {/* Derecha: acciones extra + botón hamburguesa */}
-          <div className="flex items-center gap-3">
-            {actions}
-            <button
-              type="button"
-              onClick={() => setSidebarOpen(true)}
-              aria-label="Abrir menú"
-              className="p-2 rounded-md text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors cursor-pointer"
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            </button>
-          </div>
-        </div>
-      </header>
+        {/* Logo */}
+        <Link
+          to="/"
+          className="text-lg font-bold text-gray-800 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors flex items-center gap-2 shrink-0"
+        >
+          <img src="/favicon.png" alt="Vault Games" className="w-6 h-6" />
+          <span className="hidden sm:inline font-pixel text-sm tracking-tight">
+            <span className="text-red-600">V</span>ault <span className="text-red-600">G</span>ames
+          </span>
+        </Link>
 
-      {/* Overlay */}
-      {sidebarOpen && (
-        <div
-          className="fixed inset-0 z-40 bg-black/40"
-          onClick={() => setSidebarOpen(false)}
-          aria-hidden="true"
-        />
-      )}
-
-      {/* Sidebar */}
-      <aside
-        className={`fixed top-0 right-0 z-50 h-full w-72 bg-white dark:bg-gray-800 shadow-xl flex flex-col transition-transform duration-300 ${
-          sidebarOpen ? 'translate-x-0' : 'translate-x-full'
-        }`}
-      >
-        {/* Header del sidebar */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700">
-          <span className="font-semibold text-gray-800 dark:text-gray-100">Menú</span>
-          <button
-            type="button"
-            onClick={() => setSidebarOpen(false)}
-            aria-label="Cerrar menú"
-            className="p-1.5 rounded-md text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors cursor-pointer"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-
-        {/* Contenido del sidebar */}
-        <nav className="flex flex-col flex-1 px-6 py-6 gap-4">
-          {/* Email del usuario */}
-          <div className="text-sm text-gray-500 dark:text-gray-400 truncate">
-            {user?.email}
-          </div>
-
-          <hr className="border-gray-200 dark:border-gray-700" />
-
-          {/* Mi lista */}
-          <Link
-            to="/watchlist"
-            onClick={() => setSidebarOpen(false)}
-            className="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-          >
-            Mi lista
-          </Link>
-
-          {/* Admin (solo si corresponde) */}
-          {user?.role === 'admin' && (
-            <Link
-              to="/admin"
-              onClick={() => setSidebarOpen(false)}
-              className="text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-            >
-              Admin
-            </Link>
+        {/* Links de navegacion */}
+        <nav className="hidden md:flex items-center gap-6 absolute left-1/2 -translate-x-1/2">
+          <NavLink to="/" end className={navLinkClass}>Inicio</NavLink>
+          <NavLink to="/catalog" className={navLinkClass}>Catálogo</NavLink>
+          {isAuthenticated && (
+            <NavLink to="/watchlist" className={navLinkClass}>Mi lista</NavLink>
           )}
-
-          <hr className="border-gray-200 dark:border-gray-700" />
-
-          {/* Toggle de tema */}
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className="flex items-center gap-3 text-sm font-medium text-gray-700 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer"
-          >
-            {isDark ? (
-              <>
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 text-amber-400" aria-hidden="true">
-                  <circle cx="12" cy="12" r="4" />
-                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-                </svg>
-                Cambiar a modo claro
-              </>
-            ) : (
-              <>
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 text-gray-600 dark:text-gray-300" aria-hidden="true">
-                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-                </svg>
-                Cambiar a modo oscuro
-              </>
-            )}
-          </button>
+          {user?.role === 'admin' && (
+            <NavLink to="/admin" className={navLinkClass}>Admin</NavLink>
+          )}
         </nav>
+        {/* Derecha */}
+        <div className="flex items-center gap-3">
+          {isAuthenticated ? (
+            /* Avatar con dropdown */
+            <div className="relative" ref={dropdownRef}>
+              <button
+                type="button"
+                onClick={() => setDropdownOpen((prev) => !prev)}
+                aria-label="Menú de usuario"
+                aria-expanded={dropdownOpen}
+                className="w-9 h-9 rounded-full bg-blue-600 text-white text-sm font-semibold flex items-center justify-center hover:bg-blue-700 transition-colors cursor-pointer select-none"
+              >
+                {avatarLetter}
+              </button>
 
-        {/* Cerrar sesión al fondo */}
-        <div className="px-6 py-5 border-t border-gray-200 dark:border-gray-700">
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="w-full px-3 py-2 rounded-md text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 border border-red-200 dark:border-red-800 transition-colors cursor-pointer"
-          >
-            Cerrar sesión
-          </button>
+              {dropdownOpen && (
+                <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-slate-900 rounded-lg shadow-lg border border-gray-200 dark:border-slate-700 py-1 z-50">
+
+                  {/* Email */}
+                  <div className="px-4 py-3 border-b border-gray-100 dark:border-gray-700">
+                    <p className="text-xs text-gray-500 dark:text-gray-400">Sesión iniciada como</p>
+                    <p className="text-sm font-medium text-gray-800 dark:text-gray-100 truncate mt-0.5">
+                      {user?.email}
+                    </p>
+                  </div>
+
+                  {/* Links de acción de perfil */}
+                  <div className="py-1 border-b border-gray-100 dark:border-gray-700">
+                    <Link
+                      to="/profiles"
+                      onClick={() => setDropdownOpen(false)}
+                      className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
+                    >
+                      Cambiar perfil
+                    </Link>
+                  </div>
+
+                  {/* Links de navegación (solo mobile) */}
+                  <div className="md:hidden border-b border-gray-100 dark:border-gray-700 py-1">
+                    <Link
+                      to="/"
+                      onClick={() => setDropdownOpen(false)}
+                      className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
+                    >
+                      Inicio
+                    </Link>
+                    <Link
+                      to="/catalog"
+                      onClick={() => setDropdownOpen(false)}
+                      className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
+                    >
+                      Catálogo
+                    </Link>
+                    <Link
+                      to="/watchlist"
+                      onClick={() => setDropdownOpen(false)}
+                      className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
+                    >
+                      Mi lista
+                    </Link>
+                    {user?.role === 'admin' && (
+                      <Link
+                        to="/admin"
+                        onClick={() => setDropdownOpen(false)}
+                        className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
+                      >
+                        Admin
+                      </Link>
+                    )}
+                  </div>
+
+                  {/* Toggle de tema */}
+                  <div className="py-1 border-b border-gray-100 dark:border-gray-700">
+                    <button
+                      type="button"
+                      onClick={() => { toggleTheme(); setDropdownOpen(false); }}
+                      className="w-full flex items-center gap-3 px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors cursor-pointer"
+                    >
+                      {isDark ? (
+                        <>
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 text-amber-400 shrink-0">
+                            <circle cx="12" cy="12" r="4" />
+                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                          </svg>
+                          Claro
+                        </>
+                      ) : (
+                        <>
+                          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 text-gray-500 shrink-0">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                          </svg>
+                          Oscuro
+                        </>
+                      )}
+                    </button>
+                  </div>
+
+                  {/* Cerrar sesión */}
+                  <div className="py-1">
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      className="w-full flex items-center gap-3 px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors cursor-pointer"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 shrink-0">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                        <polyline points="16 17 21 12 16 7" />
+                        <line x1="21" y1="12" x2="9" y2="12" />
+                      </svg>
+                      Cerrar sesión
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          ) : (
+            /* Botones para no autenticados */
+            <>
+              <Link
+                to="/catalog"
+                className="hidden sm:inline text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors md:hidden"
+              >
+                Catálogo
+              </Link>
+              <Link
+                to="/login"
+                className="hidden sm:inline text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+              >
+                Iniciar sesión
+              </Link>
+              <Link
+                to="/register"
+                className="px-4 py-2 rounded-md text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 transition-colors"
+              >
+                Registrarse
+              </Link>
+            </>
+          )}
         </div>
-      </aside>
-    </>
+      </div>
+    </header>
   );
 };
 

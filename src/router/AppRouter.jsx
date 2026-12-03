@@ -25,6 +25,8 @@ const AppRouter = () => {
       <Route path="/" element={<HomePage />} />
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
+      <Route path="/catalog" element={<CatalogPage />} />
+      <Route path="/games/:id" element={<GameDetailPage />} />
       <Route path="/games/public/:id" element={<GameDetailPage isPublic />} />
 
       {/* Rutas que requieren autenticación */}
@@ -35,8 +37,6 @@ const AppRouter = () => {
 
       {/* Rutas que requieren autenticación Y perfil activo */}
       <Route element={<ProfileRoute />}>
-        <Route path="/catalog" element={<CatalogPage />} />
-        <Route path="/games/:id" element={<GameDetailPage />} />
         <Route path="/watchlist" element={<WatchlistPage />} />
       </Route>
 

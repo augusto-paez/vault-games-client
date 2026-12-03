@@ -2,9 +2,11 @@ import { useState } from 'react';
 import ProfileForm from '../components/profile/ProfileForm.jsx';
 import useProfiles from '../hooks/useProfiles.js';
 import Navbar from '../components/layout/Navbar.jsx';
+import { useProfile } from '../context/ProfileContext.jsx';
 
 const ProfilesPage = () => {
   const { profiles, loading, error, addProfile, editProfile, removeProfile } = useProfiles();
+  const { activeProfile, selectProfile, clearProfile } = useProfile();
   const [editingProfile, setEditingProfile] = useState(null);
   const [showCreateForm, setShowCreateForm] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -27,7 +29,11 @@ const ProfilesPage = () => {
     setActionError('');
     setIsSubmitting(true);
     try {
-      await editProfile(editingProfile._id, data);
+      const updated = await editProfile(editingProfile._id, data);
+      // Si el perfil editado es el activo, sincronizar el contexto con los nuevos datos.
+      if (activeProfile?._id === editingProfile._id) {
+        selectProfile(updated);
+      }
       setEditingProfile(null);
     } catch (err) {
       setActionError(err.response?.data?.message || 'Error al editar el perfil');
@@ -41,6 +47,10 @@ const ProfilesPage = () => {
     setActionError('');
     try {
       await removeProfile(profileId);
+      // Si se eliminó el perfil activo, limpiar el contexto.
+      if (activeProfile?._id === profileId) {
+        clearProfile();
+      }
       if (editingProfile?._id === profileId) setEditingProfile(null);
     } catch (err) {
       setActionError(err.response?.data?.message || 'Error al eliminar el perfil');
@@ -49,7 +59,7 @@ const ProfilesPage = () => {
 
   return (
     <div className="min-h-screen bg-gray-100 dark:bg-gray-900 transition-colors">
-      <Navbar backTo="/profiles" backLabel="Selector de perfiles" />
+      <Navbar />
 
       <div className="max-w-2xl mx-auto px-6 py-6">
         <div className="flex items-center justify-between mb-6">

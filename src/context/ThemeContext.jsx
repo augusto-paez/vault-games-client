@@ -14,7 +14,7 @@ const getInitialTheme = () => {
       return 'dark';
     }
   } catch {
-    // Si localStorage o matchMedia no están disponibles, usar tema claro por defecto.
+
   }
   return 'light';
 };
@@ -28,7 +28,7 @@ export const ThemeProvider = ({ children }) => {
     try {
       localStorage.setItem(THEME_KEY, theme);
     } catch {
-      // Ignorar errores de almacenamiento (por ejemplo, modo privado restringido).
+
     }
   }, [theme]);
 

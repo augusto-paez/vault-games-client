@@ -1,14 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router';
 import { createGame, deleteGame, getGames, updateGame } from '../api/game.api.js';
 import GameForm from '../components/game/GameForm.jsx';
 import Navbar from '../components/layout/Navbar.jsx';
 
-// En la tabla de administración se listan más juegos por página que en el catálogo.
 const ADMIN_GAMES_LIMIT = 100;
 
 const AdminPage = () => {
-  const navigate = useNavigate();
   const [games, setGames] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -39,8 +36,8 @@ const AdminPage = () => {
     setIsSubmitting(true);
     try {
       await createGame(data);
-      // Se navega al catálogo para que el nuevo juego se refleje de inmediato.
-      navigate('/catalog');
+      setShowCreateForm(false);
+      fetchGames();
     } catch (err) {
       setActionError(err.response?.data?.message || 'Error al crear el juego');
     } finally {
@@ -53,8 +50,8 @@ const AdminPage = () => {
     setIsSubmitting(true);
     try {
       await updateGame(editingGame._id, data);
-      // Se navega al catálogo para que los cambios se reflejen de inmediato.
-      navigate('/catalog');
+      setEditingGame(null);
+      fetchGames();
     } catch (err) {
       setActionError(err.response?.data?.message || 'Error al actualizar el juego');
     } finally {
@@ -68,8 +65,7 @@ const AdminPage = () => {
     setActionError('');
     try {
       await deleteGame(gameId);
-      // Se navega al catálogo para que el cambio se refleje de inmediato.
-      navigate('/catalog');
+      fetchGames();
     } catch (err) {
       setActionError(err.response?.data?.message || 'Error al eliminar el juego');
     }
@@ -82,7 +78,7 @@ const AdminPage = () => {
 
   return (
     <div className="min-h-screen bg-gray-100 dark:bg-gray-900 transition-colors">
-      <Navbar backTo="/catalog" backLabel="Catálogo" />
+      <Navbar />
 
       <div className="max-w-6xl mx-auto px-6 py-6 flex flex-col gap-6">
         <div>
