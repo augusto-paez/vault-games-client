@@ -3,7 +3,6 @@ import { createGame, deleteGame, getGames, updateGame } from '../api/game.api.js
 import GameForm from '../components/game/GameForm.jsx';
 import Navbar from '../components/layout/Navbar.jsx';
 
-// En la tabla de administración se listan más juegos por página que en el catálogo.
 const ADMIN_GAMES_LIMIT = 100;
 
 const AdminPage = () => {

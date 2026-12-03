@@ -12,7 +12,6 @@ const Navbar = () => {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
 
-  // Cierra el dropdown al hacer click fuera
   useEffect(() => {
     const handleClickOutside = (e) => {
       if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
@@ -44,7 +43,7 @@ const Navbar = () => {
     <header className="bg-white dark:bg-slate-900 shadow-sm">
       <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between gap-4 relative">
 
-        {/* Izquierda: logo */}
+        {/* Logo */}
         <Link
           to="/"
           className="text-lg font-bold text-gray-800 dark:text-gray-100 hover:text-blue-600 dark:hover:text-blue-400 transition-colors flex items-center gap-2 shrink-0"
@@ -55,7 +54,7 @@ const Navbar = () => {
           </span>
         </Link>
 
-        {/* Centro: links de navegación (solo desktop), posicionado absolutamente para centrado real */}
+        {/* Links de navegacion */}
         <nav className="hidden md:flex items-center gap-6 absolute left-1/2 -translate-x-1/2">
           <NavLink to="/" end className={navLinkClass}>Inicio</NavLink>
           <NavLink to="/catalog" className={navLinkClass}>Catálogo</NavLink>
@@ -103,7 +102,7 @@ const Navbar = () => {
                     </Link>
                   </div>
 
-                  {/* Links de navegación (solo mobile, ocultos en desktop) */}
+                  {/* Links de navegación (solo mobile) */}
                   <div className="md:hidden border-b border-gray-100 dark:border-gray-700 py-1">
                     <Link
                       to="/"
