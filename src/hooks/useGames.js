@@ -15,7 +15,7 @@ const useGames = (activeProfile) => {
   // filters: estado del formulario (lo que el usuario está escribiendo/seleccionando)
   const [filters, setFilters] = useState(DEFAULT_FILTERS);
 
-  // appliedFilters: lo que realmente dispara el fetch (se actualiza al confirmar búsqueda)
+  // appliedFilters: lo que dispara el fetch (se actualiza al confirmar búsqueda)
   const [appliedFilters, setAppliedFilters] = useState(DEFAULT_FILTERS);
 
   const [page, setPage] = useState(1);
@@ -52,7 +52,7 @@ const useGames = (activeProfile) => {
     fetchGames();
   }, [fetchGames]);
 
-  // Actualiza el formulario; los selects (genre, platform) se aplican de inmediato.
+  // Actualiza el formulario; los selects (genre, platform)
   const updateFilters = (newFilters) => {
     setFilters((prev) => ({ ...prev, ...newFilters }));
 

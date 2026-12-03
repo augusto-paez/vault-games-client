@@ -9,7 +9,7 @@ const HomePage = () => {
     <div className="flex flex-col min-h-screen bg-gray-100 dark:bg-gray-900 transition-colors">
       <Navbar />
 
-      {/* Hero full screen */}
+      {/* Hero */}
       <section className="relative flex-1 min-h-[calc(100vh-64px)] overflow-hidden">
         <img
           src="/hero.jpg"
