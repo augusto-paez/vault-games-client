@@ -8,7 +8,7 @@ const ProfileRoute = () => {
   const { activeProfile } = useProfile();
 
   if (!isAuthenticated) {
-    return <Navigate to="/login" replace />;
+    return <Navigate to="/" replace />;
   }
 
   if (!activeProfile) {

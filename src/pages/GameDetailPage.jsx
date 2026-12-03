@@ -100,8 +100,7 @@ const GameDetailPage = ({ isPublic = false }) => {
 
   return (
     <div className="min-h-screen bg-gray-100 dark:bg-gray-900 transition-colors">
-      {!isPublic && <Navbar />}
-
+      <Navbar />
       <div className="max-w-4xl mx-auto px-6 py-6 flex flex-col gap-6">
         {isPublic && (
           <div className="flex items-center justify-between">

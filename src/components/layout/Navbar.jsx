@@ -66,7 +66,6 @@ const Navbar = () => {
             <NavLink to="/admin" className={navLinkClass}>Admin</NavLink>
           )}
         </nav>
-
         {/* Derecha */}
         <div className="flex items-center gap-3">
           {isAuthenticated ? (
@@ -91,6 +90,17 @@ const Navbar = () => {
                     <p className="text-sm font-medium text-gray-800 dark:text-gray-100 truncate mt-0.5">
                       {user?.email}
                     </p>
+                  </div>
+
+                  {/* Links de acción de perfil */}
+                  <div className="py-1 border-b border-gray-100 dark:border-gray-700">
+                    <Link
+                      to="/profiles"
+                      onClick={() => setDropdownOpen(false)}
+                      className="block px-4 py-2 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
+                    >
+                      Cambiar perfil
+                    </Link>
                   </div>
 
                   {/* Links de navegación (solo mobile, ocultos en desktop) */}
@@ -174,6 +184,12 @@ const Navbar = () => {
           ) : (
             /* Botones para no autenticados */
             <>
+              <Link
+                to="/catalog"
+                className="hidden sm:inline text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors md:hidden"
+              >
+                Catálogo
+              </Link>
               <Link
                 to="/login"
                 className="hidden sm:inline text-sm font-medium text-gray-600 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"

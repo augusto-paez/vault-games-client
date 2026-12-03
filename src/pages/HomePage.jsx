@@ -25,22 +25,6 @@ const HomePage = () => {
             <p className="text-lg text-gray-200 max-w-xl">
               Explorá el catálogo, creá perfiles para cada miembro de tu familia y armá listas de lo que querés jugar.
             </p>
-            {!isAuthenticated && (
-              <div className="flex flex-col sm:flex-row gap-3 mt-2">
-                <Link
-                  to="/register"
-                  className="px-6 py-3 bg-blue-600 text-white rounded-md font-medium hover:bg-blue-700 transition-colors"
-                >
-                  Crear cuenta
-                </Link>
-                <Link
-                  to="/login"
-                  className="px-6 py-3 bg-white/10 text-white rounded-md font-medium border border-white/30 hover:bg-white/20 transition-colors"
-                >
-                  Iniciar sesión
-                </Link>
-              </div>
-            )}
           </div>
 
           {/* Tarjetas de características */}
