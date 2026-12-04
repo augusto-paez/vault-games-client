@@ -31,7 +31,7 @@ const CatalogPage = () => {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">Catálogo</h1>
-            {activeProfile?.tipo === 'niño' && (
+            {activeProfile?.edad !== undefined && activeProfile.edad < 18 && (
               <p className="text-xs text-amber-600 dark:text-amber-400 mt-0.5">
                 Mostrando juegos aptos para {activeProfile.nombre} ({activeProfile.edad} años)
               </p>

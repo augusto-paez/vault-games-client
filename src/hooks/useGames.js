@@ -32,7 +32,7 @@ const useGames = (activeProfile) => {
     if (appliedFilters.genre) params.genre = appliedFilters.genre;
     if (appliedFilters.platform) params.platform = appliedFilters.platform;
 
-    if (activeProfile?.tipo === 'niño') {
+    if (activeProfile?.edad !== undefined && activeProfile.edad < 18) {
       params.maxAge = activeProfile.edad;
     }
 
