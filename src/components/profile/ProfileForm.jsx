@@ -1,8 +1,6 @@
 import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 
-const TIPOS = ['adulto', 'niño'];
-
 const ProfileForm = ({ initialData = null, onSubmit, onCancel, isSubmitting }) => {
   const {
     register,
@@ -13,7 +11,6 @@ const ProfileForm = ({ initialData = null, onSubmit, onCancel, isSubmitting }) =
     defaultValues: {
       nombre: initialData?.nombre || '',
       edad: initialData?.edad || '',
-      tipo: initialData?.tipo || 'adulto',
       avatar: initialData?.avatar || '',
     },
   });
@@ -23,7 +20,6 @@ const ProfileForm = ({ initialData = null, onSubmit, onCancel, isSubmitting }) =
     reset({
       nombre: initialData?.nombre || '',
       edad: initialData?.edad || '',
-      tipo: initialData?.tipo || 'adulto',
       avatar: initialData?.avatar || '',
     });
   }, [initialData, reset]);
@@ -60,21 +56,6 @@ const ProfileForm = ({ initialData = null, onSubmit, onCancel, isSubmitting }) =
           })}
         />
         {errors.edad && <p className="mt-1 text-xs text-red-500 dark:text-red-400">{errors.edad.message}</p>}
-      </div>
-
-      <div>
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Tipo *</label>
-        <select
-          className="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-md text-sm bg-white dark:bg-gray-700 text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
-          {...register('tipo', { required: 'El tipo es requerido' })}
-        >
-          {TIPOS.map((t) => (
-            <option key={t} value={t}>
-              {t.charAt(0).toUpperCase() + t.slice(1)}
-            </option>
-          ))}
-        </select>
-        {errors.tipo && <p className="mt-1 text-xs text-red-500 dark:text-red-400">{errors.tipo.message}</p>}
       </div>
 
       <div>

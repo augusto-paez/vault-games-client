@@ -71,7 +71,7 @@ const ProfileSelectorPage = () => {
 
                 <div className="text-center">
                   <p className="font-semibold text-gray-800 dark:text-gray-100">{profile.nombre}</p>
-                  <p className="text-xs text-gray-500 dark:text-gray-400 capitalize">{profile.tipo} · {profile.edad} años</p>
+                  <p className="text-xs text-gray-500 dark:text-gray-400 capitalize">{profile.edad >= 18 ? 'Adulto' : 'Niño'} · {profile.edad} años</p>
                 </div>
               </button>
             ))}
